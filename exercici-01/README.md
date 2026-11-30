@@ -5,6 +5,7 @@
 **Predicció (abans de començar):** què creieu que passarà amb les respostes quan pugeu la temperatura?
 
 **La vostra predicció:**
+Crec que amb temperatura 0 les respostes seran més repetitives i previsibles. Quan augmenti la temperatura, les respostes seran més variades i creatives, però també poden tenir més errors.
 
 ## Primera prova: una paraula
 
@@ -27,9 +28,9 @@
 
 | Temperatura | Resposta 1 | Resposta 2 | Resposta 3 |
 | :- | :- | :- | :- |
-| 0 | | | |
-| 0.8 | | | |
-| 1.5 | | | |
+| 0 |Eteropea |Il·lustració | Estratègia|
+| 0.8 |Il·lustració |Experimentació |Il·lustració |
+| 1.5 | Il·lustració|Explicabilitat | Distorsió|
 
 ## Segona prova: una pregunta amb una sola resposta
 
@@ -43,24 +44,31 @@
 
 | Temperatura | Resposta 1 | Resposta 2 | Resposta 3 |
 | :- | :- | :- | :- |
-| 0 | | | |
-| 1.5 | | | |
+| 0 |París | París|París |
+| 1.5 |París | París| París|
 
-## Preguntes
+## Preguntes 
 
 1. Mireu la taula 1. Les tres respostes amb temperatura 0 són iguals? Per què? Compteu les lletres de la paraula: en té més de 10? Que sempre surti la mateixa paraula vol dir que sigui correcta?
 
    **Resposta:**
+No, les tres respostes són diferents: Eteropea, Il·lustració i Estratègia. La temperatura 0 fa que les respostes siguin més previsibles, però no sempre iguals. Eteropea i Estratègia no tenen més de 10 lletres. Això demostra que una resposta no sempre és correcta, encara que la temperatura sigui 0.
+
 
 2. Què passa quan pugeu la temperatura? Surten paraules diferents? N'hi ha alguna que no tingui més de 10 lletres o que no sembli una paraula real?
 
    **Resposta:**
+Quan augmentem la temperatura, les respostes poden ser més variades. A temperatura 0.8 surt Il·lustració dues vegades, mentre que a 1.5 surten tres paraules diferents. Algunes paraules, com Distorsió, no tenen més de 10 lletres. 
+
 
 3. Mireu la taula 2. Les respostes sobre la capital canvien tant com les de la paraula quan puja la temperatura? Per què creieu que la temperatura hi té tan poc efecte? (Pista: quantes respostes correctes té cada pregunta? La temperatura només dona varietat quan el model dubta entre diverses opcions.)
 
    **Resposta:**
+No, totes les respostes són París, tant amb temperatura 0 com amb 1.5. Això passa perquè la pregunta només té una resposta correcta i el model la coneix. Per això, augmentar la temperatura no ha canviat les respostes en aquesta prova.
+
 
 4. Amb les vostres paraules: què fa el paràmetre `temperature`?
 
    **Resposta:**
+El paràmetre temperature controla la variació de les respostes de la intel·ligència artificial. Amb una temperatura baixa, les respostes són més previsibles. Amb una temperatura alta, poden ser més variades i menys previsibles, però no sempre són correctes.
 

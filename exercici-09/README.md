@@ -5,6 +5,7 @@
 **Predicció (abans de començar):** en què creieu que es notarà més la diferència entre el model petit i el gran?
 
 **La vostra predicció:**
+Crec que el model gran (`gemma3:4b`) donarà respostes més correctes i detallades, especialment en els càlculs i les explicacions. El model petit (`gemma3:1b`) probablement serà més ràpid, però pot cometre més errors.
 
 1. Descarregueu la versió d'1B paràmetres (la de 4B ja la teniu de la Preparació):
 
@@ -46,24 +47,26 @@
 
 | Prompt | gemma3:1b | gemma3:4b |
 | :- | :- | :- |
-| Lletres «r» a «strawberry» (la resposta correcta és 3) | | |
-| Lletres «r» a «ferrocarril» (la resposta correcta és 4) | | |
-| Frase en català (s'entén? té errors?) | | |
-| 17 × 23 (la resposta correcta és 391) | | |
-| Ha respost en català? | | |
-| Velocitat (tokens per segon) | | |
+| Lletres «r» a «strawberry» (la resposta correcta és 3) |Ha respost 1. Incorrecte. | Ha respost 2. Incorrecte.|
+| Lletres «r» a «ferrocarril» (la resposta correcta és 4) |Ha respost 2. Incorrecte. |Ha respost 2. Incorrecte. |
+| Frase en català (s'entén? té errors?) | Ha generat diverses frases comprensibles, però una resposta massa llarga.|Ha generat una frase clara i correcta en català. |
+| 17 × 23 (la resposta correcta és 391) |Correcte, però ha explicat el càlcul en italià. |Correcte, amb una explicació en català. |
+| Ha respost en català? |Parcialment. Ha canviat a l'italià en el càlcul. | Sí.|
+| Velocitat (tokens per segon) | 63.44 tokens/s| 21.49 tokens/s|
 
 ## Preguntes
 
 1. Quines diferències de qualitat observeu entre els dos models?
 
    **Resposta:**
+El model gemma3:4b dona respostes més clares i segueix millor les instruccions. El model gemma3:1b ha respost en italià a la multiplicació i ha donat una resposta massa llarga sobre Barcelona. Tots dos han encertat la multiplicació, però han fallat en comptar les lletres.
 
 2. I de velocitat? Quin és l'equilibri entre mida, qualitat i recursos?
 
    **Resposta:**
+El model petit és més ràpid, amb una velocitat mitjana de 63.44 tokens/s, mentre que el model gran té 21.49 tokens/s. El model petit necessita menys recursos i és més ràpid, però el gran dona respostes de millor qualitat. Per això, cal triar segons la velocitat i la qualitat que necessitem.
 
 3. Per què creieu que comptar lletres és difícil per a un LLM? (Pista: el model veu tokens, no lletres.)
 
    **Resposta:**
-
+Perquè un LLM treballa amb tokens, no directament amb lletres individuals. Un token pot representar una paraula o una part d'una paraula. Per això, el model pot tenir dificultats per comptar correctament les lletres.

@@ -7,6 +7,7 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 **Predicció (abans de començar):** si el text és més llarg que el context, quina part creieu que oblidarà el model: el principi o el final?
 
 **La vostra predicció:**
+Crec que si el text és més llarg que la finestra de context, el model oblidarà la informació del principi i conservarà la part final del text.
 
 ## Preparar els textos
 
@@ -57,8 +58,8 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 | Mida del text | `num_ctx` 2048 | `num_ctx` 8192 |
 | :- | :- | :- |
-| 1000 tokens | | |
-| 6000 tokens | | |
+| 1000 tokens |1003 tokens processats — Sí, recorda el codi. | 1003 tokens processats — Sí, recorda el codi.|
+| 6000 tokens |Error: context massa petit — No s'ha obtingut resposta. | 5994 tokens processats — Sí, recorda el codi.|
 
 Un context més gran gasta més memòria RAM. Si l'ordinador va just, genereu un text de 3000 tokens i proveu `num_ctx` 2048 i 4096 en lloc de 8192. Atenció: Ollama no accepta contextos inferiors a 2048 tokens (si demaneu 512, el puja a 2048). Podeu comprovar el context real amb `ollama ps` en un altre terminal (columna `CONTEXT`).
 
@@ -69,16 +70,20 @@ Fixeu-vos que amb `num_ctx` 2048 el `prompt_eval_count` del text de 6000 tokens 
 1. Mireu la taula. Amb quines combinacions de mida del text i `num_ctx` recorda el codi el model i amb quines no? Quina relació hi ha entre la mida del text i `num_ctx`?
 
    **Resposta:**
+Amb el text de 1000 tokens, el model recorda el codi PASSWORD-1234 amb els dos contextos (2048 i 8192). Amb el text de 6000 tokens i context 8192 també el recorda. Però amb context 2048 dona un error perquè el text és massa llarg. Això demostra que el context ha de ser prou gran per processar el text.
 
 2. Per què el model «omet» el principi del text quan aquest és més llarg que el context?
 
    **Resposta:**
+Perquè la finestra de context té una mida limitada. Si el text és massa llarg i el sistema el retalla, pot conservar la part final i perdre la informació del principi. En la meva prova, Ollama ha donat un error en lloc de retallar el text.
 
 3. Quin problema pràctic us podeu trobar si feu servir un model local per resumir documents llargs?
 
    **Resposta:**
+Si el document és massa llarg, el model pot perdre informació important o no poder processar-lo. Això pot provocar un resum incomplet. Una solució seria dividir el document en parts més petites.
 
 4. Si amb 2048 el model ha respost una cosa inventada o ha negat que hi hagi cap codi: per què és perillós que ho digui amb seguretat, en lloc de dir que no ho sap?
 
    **Resposta:**
+Perquè l'usuari pot confiar en una resposta falsa. Si el model no té prou informació, és millor que digui que no ho sap en lloc d'inventar una resposta.
 

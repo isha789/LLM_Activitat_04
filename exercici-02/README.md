@@ -5,6 +5,7 @@
 **Predicció (abans de començar):** el primer codi que us doni el model funcionarà? Quants intents us caldran?
 
 **La vostra predicció:**
+Crec que el primer codi pot tenir alguns errors perquè el model és petit. Penso que necessitaré dos o tres intents per aconseguir que funcioni correctament.
 
 1. **Configureu l'entorn de Python.** Aquest exercici i els següents fan servir Python. No cal crear cap carpeta nova: feu-ho dins del mateix repositori. Només cal fer-ho un cop, amb Visual Studio Code:
 
@@ -78,6 +79,40 @@
 
 ## El vostre prompt final
 
+Your generated lab.py still has SyntaxError because you break Python strings and assignments across lines.
+
+Regenerate the COMPLETE script with these STRICT rules:
+
+Every Python code line must be shorter than 60 characters.
+
+Never split a quoted string across lines.
+
+Never leave "parser =" alone on a line.
+
+Use a very short description, like "Ollama test".
+
+Use short argument help strings.
+
+Import argparse and sys.
+
+Check for no arguments before parse_args().
+
+Use the required prompt argument.
+
+Use --vegades with default 5.
+
+Use --temperature with default 1.0.
+
+Use model gemma3:4b.
+
+Use independent ollama.generate calls.
+
+Put temperature inside the options dictionary.
+
+Print numbered results from response["response"].
+
+Return only complete Python code without explanations.
+
 _Enganxeu aquí el prompt que heu donat al model per generar `lab.py`._
 
 Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
@@ -88,7 +123,13 @@ Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
 
    **Resposta:**
 
+He necessitat aproximadament 8 intents per aconseguir que el codi funcionés correctament. El model ha comès errors de sintaxi, ha separat textos entre línies, ha oblidat importar `argparse` i ha col·locat incorrectament la comprovació dels arguments.
+
+He solucionat aquests problemes explicant els errors al model i demanant-li que generés el codi de nou amb línies més curtes. Finalment, he comprovat que el programa funcionava correctament.
+
 2. Heu llegit el codi abans d'executar-lo? Per què és important entendre el que s'executa a l'ordinador, encara que l'hagi escrit un model?
 
    **Resposta:**
+
+Sí, he llegit el codi abans d'executar-lo. És important perquè la intel·ligència artificial pot generar codi amb errors. Hem de comprovar que el programa sigui segur, que funcioni correctament i que faci el que necessitem.
 

@@ -5,6 +5,7 @@
 **Predicció (abans de començar):** què creieu que passarà si el model només pot triar entre 2 candidats? I si pot triar entre tots?
 
 **La vostra predicció:**
+Crec que amb top_k 2 el model generarà menys varietat perquè només pot triar entre dos tokens. Si pot triar entre tots els candidats, les respostes seran més variades i poden aparèixer emojis més inesperats.
 
 - `top_k`: només es consideren els *k* tokens més probables (`top_k` 0 desactiva aquest límit).
 - `top_p`: només es consideren els tokens més probables fins a sumar aquesta probabilitat (`top_p` 1 vol dir tots).
@@ -35,23 +36,25 @@
 
 | Configuració | temperature | top_k | top_p | Emojis diferents (de 15) |
 | :- | :- | :- | :- | :- |
-| A (referència) | 1 | 0 | 1 | |
-| B | 1 | 2 | 1 | |
-| C | 1 | 0 | 0.3 | |
-| D | 2.5 | 0 | 1 | |
-| E | 2.5 | 64 | 0.95 | |
+| A (referència) | 1 | 0 | 1 | 4|
+| B | 1 | 2 | 1 | 2|
+| C | 1 | 0 | 0.3 |1 |
+| D | 2.5 | 0 | 1 | 6|
+| E | 2.5 | 64 | 0.95 |5 |
 
 ## Preguntes
 
 1. Ordeneu A, B i C de més a menys varietat. Per què `top_k` 2 i `top_p` 0.3 redueixen el nombre d'emojis diferents?
 
    **Resposta:**
-
+L'ordre és A, B i C. La configuració A ha generat 4 emojis diferents, B n'ha generat 2 i C només 1. Això passa perquè top_k 2 limita la selecció als dos tokens més probables i top_p 0.3 limita els candidats segons la probabilitat acumulada. Per això hi ha menys varietat.
 2. Quin valor de `top_k` hauria de tenir la configuració B perquè el model es comportés com si la temperatura fos 0? Per què?
 
    **Resposta:**
+Hauria de tenir top_k 1, perquè així el model només podria triar el token més probable a cada pas. Això fa que la generació sigui més previsible, com amb temperatura 0.
 
 3. Compareu les configuracions D i E. Quants emojis diferents surten a cada una? Quin és l'emoji més inesperat o amb menys sentit com a resposta, i a quina configuració ha aparegut? Per què `top_k` i `top_p` ajuden a evitar respostes sense sentit quan la temperatura és alta?
 
    **Resposta:**
+La configuració D ha generat 6 emojis diferents i E n'ha generat 5. L'emoji més inesperat ha estat 🍕, que ha aparegut a la configuració D. Amb una temperatura alta i sense filtres, el model pot triar tokens menys probables. Els paràmetres top_k i top_p limiten les opcions i poden ajudar a evitar respostes poc adequades.
 
